@@ -1,0 +1,230 @@
+/* ── Base ── */
+:root {
+  --bg:        #0d1117;
+  --bg-alt:    #161b22;
+  --card:      #1c2128;
+  --border:    #30363d;
+  --accent:    #58a6ff;
+  --accent2:   #3fb950;
+  --text:      #e6edf3;
+  --muted:     #8b949e;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+/* ── Navbar ── */
+.navbar {
+  background-color: rgba(13, 17, 23, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.navbar-brand { color: var(--accent) !important; font-size: 1.3rem; }
+
+.nav-link {
+  color: var(--muted) !important;
+  transition: color 0.2s;
+}
+.nav-link:hover, .nav-link.active { color: var(--accent) !important; }
+
+/* ── Hero ── */
+.hero {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top, #1a2a4a 0%, var(--bg) 70%);
+  padding-top: 80px;
+}
+
+.hero-content { animation: fadeUp 0.8s ease both; }
+
+.avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #fff;
+  font-size: 2.5rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  box-shadow: 0 0 40px rgba(88, 166, 255, 0.3);
+}
+
+.highlight { color: var(--accent); }
+
+/* ── Sections ── */
+.section { padding: 90px 0; }
+
+.bg-dark-alt { background-color: var(--bg-alt); }
+
+.section-title {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 50px;
+  position: relative;
+}
+
+.section-title::after {
+  content: '';
+  display: block;
+  width: 50px;
+  height: 3px;
+  background: var(--accent);
+  margin: 12px auto 0;
+  border-radius: 2px;
+}
+
+/* ── Skills ── */
+.skill-label { color: var(--text); font-size: 0.95rem; }
+
+.progress {
+  height: 10px;
+  background-color: var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  border-radius: 10px;
+  transition: width 1.2s ease;
+}
+
+/* ── Project Cards ── */
+.project-card {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(88, 166, 255, 0.15);
+}
+
+.project-card .card-title { color: var(--accent); }
+.project-card .card-text  { color: var(--muted); font-size: 0.9rem; }
+.project-card .card-footer {
+  background: transparent;
+  border-top: 1px solid var(--border);
+}
+
+.tech-badge {
+  background-color: rgba(88, 166, 255, 0.15);
+  color: var(--accent);
+  border: 1px solid rgba(88, 166, 255, 0.3);
+  font-size: 0.75rem;
+  margin: 2px;
+}
+
+/* ── Contact ── */
+.contact-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 20px;
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.contact-card:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  transform: translateY(-4px);
+}
+
+/* ── Footer ── */
+footer {
+  background-color: var(--bg-alt);
+  border-top: 1px solid var(--border);
+}
+
+/* ── Buttons ── */
+.btn-primary {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #000;
+}
+.btn-primary:hover {
+  background-color: #79b8ff;
+  border-color: #79b8ff;
+  color: #000;
+}
+
+/* ── Contact Form ── */
+.contact-form .form-label { color: var(--muted); font-size: 0.9rem; }
+
+.contact-form .form-control {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 8px;
+}
+
+.contact-form .form-control:focus {
+  background-color: var(--card);
+  border-color: var(--accent);
+  color: var(--text);
+  box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.15);
+}
+
+.contact-form .form-control::placeholder { color: var(--muted); }
+
+/* ── Typing cursor ── */
+.cursor {
+  display: inline-block;
+  color: var(--accent);
+  font-weight: 300;
+  animation: blink 0.7s step-end infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* ── Resume button ── */
+.btn-outline-accent {
+  color: var(--accent2);
+  border-color: var(--accent2);
+  background: transparent;
+}
+.btn-outline-accent:hover {
+  background-color: var(--accent2);
+  color: #000;
+}
+
+/* ── Section fade-in ── */
+.section {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.section.fade-ready {
+  opacity: 0;
+  transform: translateY(20px);
+}
+.section.fade-ready.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Animation ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
