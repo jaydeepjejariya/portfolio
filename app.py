@@ -49,7 +49,7 @@ data = {
         },
     ],
     "contact": {
-        "email": "jaydeep@example.com",
+        "email": "jaydipjejariya07@gmail.com",
         "github": "https://github.com/jaydeepjejariya",
         "linkedin": "https://www.linkedin.com/in/jaydip-jejariya-b22320378?utm_source=share_via&utm_content=profile&utm_medium=member_android",
     },
