@@ -81,3 +81,39 @@ document.querySelectorAll('.section').forEach(s => {
   s.classList.add('fade-ready');
   observer.observe(s);
 });
+
+// ── Contact form ─────────────────────────────────────────────────
+const contactForm = document.getElementById('contact-form');
+const contactStatus = document.getElementById('contact-status');
+
+if (contactForm && contactStatus) {
+  contactForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    const submitButton = contactForm.querySelector('button[type="submit"]');
+    submitButton.disabled = true;
+    contactStatus.textContent = 'Sending your message…';
+    contactStatus.className = 'mt-3 mb-0 text-muted';
+
+    try {
+      const response = await fetch(contactForm.action, {
+        method: 'POST',
+        body: new FormData(contactForm),
+        headers: { Accept: 'application/json' }
+      });
+      const result = await response.json();
+
+      if (!response.ok || result.success !== 'true') {
+        throw new Error(result.message || 'The message could not be sent.');
+      }
+
+      contactForm.reset();
+      contactStatus.textContent = 'Thanks! Your message was sent successfully.';
+      contactStatus.className = 'mt-3 mb-0 text-success';
+    } catch (error) {
+      contactStatus.textContent = error.message || 'Unable to send your message. Please email jaydipjejariya07@gmail.com directly.';
+      contactStatus.className = 'mt-3 mb-0 text-danger';
+    } finally {
+      submitButton.disabled = false;
+    }
+  });
+}
